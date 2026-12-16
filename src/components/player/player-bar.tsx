@@ -396,7 +396,7 @@ export function PlayerBar() {
 
   return (
     <footer
-      className="relative z-30 shrink-0 border-t border-border"
+      className="relative z-30 shrink-0 border-t border-border/80 shadow-[0_-12px_40px_hsl(var(--background)/0.22)] backdrop-blur-xl"
       style={{ backgroundColor: "hsl(var(--player-bg, var(--background)))" }}
       aria-label="Music player"
     >

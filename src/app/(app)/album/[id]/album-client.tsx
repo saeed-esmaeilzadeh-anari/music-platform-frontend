@@ -31,7 +31,7 @@ export function AlbumClient({ id }: { id: string }) {
   return (
     <div className="pb-12">
       {/* Hero */}
-      <div className="bg-gradient-to-b from-primary/15 via-secondary/50 to-background px-6 lg:px-8 py-8">
+      <div className="bg-gradient-to-b from-primary/10 via-secondary/35 to-background px-5 py-8 sm:px-7 lg:px-10 lg:py-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 max-w-4xl">
           <div className="h-44 w-44 shrink-0 rounded-md shadow-2xl overflow-hidden">
             <CoverImage src={album.coverUrl} alt={album.title} type="album" size="xl" />

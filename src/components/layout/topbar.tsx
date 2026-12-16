@@ -39,7 +39,7 @@ function TopSearchBar() {
     <form onSubmit={handleSubmit} role="search" className="flex-1 max-w-md">
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
+          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
           aria-hidden
         />
         <input
@@ -50,8 +50,8 @@ function TopSearchBar() {
           placeholder={t("common.searchPlaceholder")}
           aria-label={t("common.searchMusic")}
           className={cn(
-            'w-full rounded-full bg-secondary border border-border',
-            'pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/60',
+            'w-full rounded-full bg-secondary/70 border border-border/70',
+            'ps-9 pe-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60',
             'outline-none transition-all duration-150',
             'focus:border-primary/50 focus:ring-2 focus:ring-ring/30',
           )}

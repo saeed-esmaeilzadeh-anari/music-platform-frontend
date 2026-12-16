@@ -92,7 +92,7 @@ export function SearchClient() {
   );
 
   return (
-    <div className="px-4 py-6 lg:px-8 max-w-[1400px]">
+    <div className="mx-auto w-full max-w-[1480px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
       {/* Search bar */}
       <div className="relative max-w-xl mb-8">
         <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" aria-hidden />
@@ -119,16 +119,13 @@ export function SearchClient() {
         <div>
           <h2 className="text-xl font-bold mb-4">Browse by genre</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {genres?.map((genre, i) => {
-              const colors = ['from-violet-600','from-emerald-600','from-blue-600','from-rose-600','from-amber-600','from-cyan-600'];
-              return (
-                <Link key={genre.id}
-                  href={`${ROUTES.SEARCH}?q=${encodeURIComponent(genre.slug)}&type=TRACK`}
-                  className={cn('relative overflow-hidden rounded-md aspect-[4/3] bg-gradient-to-br to-black/60 p-4 flex items-end cursor-pointer hover:scale-[1.02] transition-transform', colors[i % colors.length])}>
-                  <span className="font-bold text-white text-sm drop-shadow">{genre.name}</span>
-                </Link>
-              );
-            })}
+            {genres?.map((genre) => (
+              <Link key={genre.id}
+                href={`${ROUTES.SEARCH}?q=${encodeURIComponent(genre.slug)}&type=TRACK`}
+                className="group relative flex aspect-[4/3] cursor-pointer items-end overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-primary/30 via-secondary to-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-background/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="relative z-10 text-sm font-semibold tracking-wide text-foreground transition-transform duration-300 group-hover:translate-x-1">{genre.name}</span>
+              </Link>
+            ))}
           </div>
         </div>
       )}
@@ -140,6 +137,7 @@ export function SearchClient() {
           <div className="flex gap-1 mb-6 border-b border-border">
             {TABS.map(tab => (
               <button key={tab.value} type="button"
+                aria-pressed={activeTab === tab.value}
                 onClick={() => setActiveTab(tab.value)}
                 className={cn(
                   'px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px',

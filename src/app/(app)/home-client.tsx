@@ -31,7 +31,7 @@ function Greeting() {
 
 function CardGrid({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
       {children}
     </div>
   );
@@ -44,7 +44,7 @@ export function HomeClient() {
   const { data: playlists, isLoading: playlistsLoading } = useMyPlaylists({ limit: 6 });
 
   return (
-    <div className="px-4 py-6 lg:px-8 lg:py-8 space-y-10 max-w-[1600px]">
+    <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-12 px-4 py-8 sm:px-6 lg:gap-14 lg:px-10 lg:py-11">
       <Greeting />
 
       {/* Personalized sections from GET /recommendations (cold-start safe) */}

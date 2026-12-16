@@ -41,8 +41,8 @@ function NavLink({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
   return (
     <Link href={item.href} title={collapsed ? t(item.labelKey) : undefined}
       className={cn(
-        'group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-all duration-150 select-none',
-        isActive ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+        'group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 select-none',
+        isActive ? 'bg-primary/10 text-foreground ring-1 ring-inset ring-primary/20' : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
         collapsed && 'justify-center px-2',
       )}>
       <Icon className={cn('shrink-0 transition-colors', collapsed ? 'h-5 w-5' : 'h-4 w-4',
