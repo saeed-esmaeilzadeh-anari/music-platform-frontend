@@ -36,10 +36,10 @@ function TopSearchBar() {
   }, [isSearchPage]);
 
   return (
-    <form onSubmit={handleSubmit} role="search" className="flex-1 max-w-md">
+    <form onSubmit={handleSubmit} role="search" className="flex-1 max-w-lg">
       <div className="relative">
         <Search
-          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
+          className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
           aria-hidden
         />
         <input
@@ -50,10 +50,10 @@ function TopSearchBar() {
           placeholder={t("common.searchPlaceholder")}
           aria-label={t("common.searchMusic")}
           className={cn(
-            'w-full rounded-full bg-secondary/70 border border-border/70',
-            'ps-9 pe-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60',
-            'outline-none transition-all duration-150',
-            'focus:border-primary/50 focus:ring-2 focus:ring-ring/30',
+            'w-full rounded-full bg-secondary/80 border border-border/60',
+            'ps-10 pe-10 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60',
+            'outline-none transition-all duration-200',
+            'hover:bg-secondary focus:border-primary/50 focus:bg-secondary focus:ring-2 focus:ring-ring/30',
           )}
         />
         {query && (
@@ -61,7 +61,7 @@ function TopSearchBar() {
             type="button"
             onClick={() => setQuery('')}
             aria-label={t("common.clearSearch")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute end-3 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>
@@ -77,12 +77,12 @@ function HistoryButtons() {
   const { t } = useLocale();
   const router = useRouter();
   return (
-    <div className="hidden sm:flex items-center gap-1">
+    <div className="hidden sm:flex items-center gap-1.5">
       <button
         type="button"
         onClick={() => router.back()}
         aria-label={t("common.goBack")}
-        className="flex h-7 w-7 items-center justify-center rounded-full bg-black/30 text-muted-foreground hover:text-foreground transition-colors"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-muted-foreground hover:text-foreground transition-colors"
       >
         <ChevronLeft className="h-4 w-4" aria-hidden />
       </button>
@@ -90,7 +90,7 @@ function HistoryButtons() {
         type="button"
         onClick={() => router.forward()}
         aria-label={t("common.goForward")}
-        className="flex h-7 w-7 items-center justify-center rounded-full bg-black/30 text-muted-foreground hover:text-foreground transition-colors"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-muted-foreground hover:text-foreground transition-colors"
       >
         <ChevronRight className="h-4 w-4" aria-hidden />
       </button>
@@ -136,7 +136,7 @@ export function TopBar() {
   const { isAuthenticated } = useAuthStore();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border/60 bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
 
       {/* Mobile hamburger */}
       <button

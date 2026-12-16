@@ -47,7 +47,13 @@
     "roleModerator": "ناظر",
     "roleAdmin": "مدیر",
     "cancel": "انصراف",
-    "close": "بستن"
+    "close": "بستن",
+    "seeAll": "مشاهده همه",
+    "nowPlaying": "در حال پخش",
+    "queue": "صف پخش",
+    "fullPlayer": "پلیر تمام‌صفحه",
+    "play": "پخش",
+    "pause": "توقف"
   },
   "auth": {
     "signInTitle": "ورود",
@@ -234,5 +240,11 @@
     "syncedHint": "این تنظیمات به حساب کاربری شما متصل است و روی همه دستگاه‌ها اعمال می‌شود.",
     "localHint": "این تنظیم فقط روی همین مرورگر ذخیره می‌شود.",
     "syncSaving": "در حال ذخیره…"
+  },
+  "home": {
+    "goodMorning": "صبح بخیر",
+    "goodAfternoon": "عصر بخیر",
+    "goodEvening": "شب بخیر",
+    "quickPicks": "دوباره گوش بده"
   }
 }

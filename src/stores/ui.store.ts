@@ -10,6 +10,9 @@ interface UIState {
   queuePanelOpen:    boolean;
   toggleQueuePanel:  () => void;
   closeQueuePanel:   () => void;
+  fullscreenOpen:    boolean;
+  openFullscreen:    () => void;
+  closeFullscreen:   () => void;
 }
 
 export const useUIStore = create<UIState>()(
@@ -23,6 +26,9 @@ export const useUIStore = create<UIState>()(
       queuePanelOpen:    false,
       toggleQueuePanel:  () => set(s => ({ queuePanelOpen: !s.queuePanelOpen })),
       closeQueuePanel:   () => set({ queuePanelOpen: false }),
+      fullscreenOpen:    false,
+      openFullscreen:    () => set({ fullscreenOpen: true }),
+      closeFullscreen:   () => set({ fullscreenOpen: false }),
     }),
     {
       name: 'ms-ui',

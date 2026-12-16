@@ -1,18 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { Play, Clock } from 'lucide-react';
+import { Play, Music2, Disc3 } from 'lucide-react';
 import { useAlbum } from '@/hooks/use-albums';
 import { useTracks } from '@/hooks/use-tracks';
 import { usePlayerStore } from '@/stores/player.store';
-import { TrackRow } from '@/components/track/track-card';
+import { TrackRow, TrackTableHeader } from '@/components/track/track-card';
 import { CoverImage } from '@/components/shared/cover-image';
 import { LikeButton } from '@/components/shared/like-button';
 import { DetailHeroSkeleton, TrackRowSkeleton } from '@/components/shared/skeleton';
 import { EmptyState } from '@/components/shared/empty-state';
 import { ROUTES } from '@/lib/constants';
 import { formatDate, formatDuration } from '@/lib/utils/index';
-import { Music2, Disc3 } from 'lucide-react';
 
 export function AlbumClient({ id }: { id: string }) {
   const { data: album, isLoading: albumLoading } = useAlbum(id);
@@ -30,19 +29,19 @@ export function AlbumClient({ id }: { id: string }) {
 
   return (
     <div className="pb-12">
-      {/* Hero */}
-      <div className="bg-gradient-to-b from-primary/10 via-secondary/35 to-background px-5 py-8 sm:px-7 lg:px-10 lg:py-10">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 max-w-4xl">
-          <div className="h-44 w-44 shrink-0 rounded-md shadow-2xl overflow-hidden">
+      {/* Hero — large artwork + giant title over an accent wash */}
+      <div className="hero-wash px-5 py-8 sm:px-7 lg:px-10 lg:py-12">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 max-w-[1100px]">
+          <div className="h-44 w-44 sm:h-52 sm:w-52 lg:h-56 lg:w-56 shrink-0 rounded-lg shadow-2xl shadow-black/50 overflow-hidden ring-1 ring-white/10">
             <CoverImage src={album.coverUrl} alt={album.title} type="album" size="xl" />
           </div>
           <div className="min-w-0 pb-1">
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">{album.type}</p>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3 leading-tight">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-2">{album.type}</p>
+            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black tracking-tight mb-3 leading-[1.05] break-words">
               {album.title}
             </h1>
             <div className="flex items-center flex-wrap gap-1.5 text-sm text-muted-foreground">
-              <Link href={ROUTES.ARTIST(album.artistId)} className="font-medium text-foreground hover:underline">
+              <Link href={ROUTES.ARTIST(album.artistId)} className="font-semibold text-foreground hover:text-primary hover:underline transition-colors">
                 Artist
               </Link>
               {album.releaseDate && (
@@ -59,30 +58,26 @@ export function AlbumClient({ id }: { id: string }) {
         </div>
       </div>
 
-      {/* Actions */}
-      <div className="flex items-center gap-4 px-6 lg:px-8 py-5 border-b border-border">
+      {/* Actions — green pill play + circular like */}
+      <div className="flex items-center gap-4 px-6 lg:px-10 py-5">
         <button
           type="button"
           onClick={handlePlayAll}
           disabled={!tracks?.items.length}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground hover:scale-105 active:scale-95 transition-transform disabled:opacity-40"
+          className="flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-primary-foreground hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:hover:scale-100 shadow-lg shadow-black/30"
           aria-label="Play album"
         >
           <Play className="h-5 w-5 fill-current translate-x-px" />
+          <span className="hidden sm:block text-sm font-bold">Play</span>
         </button>
-        <LikeButton targetType="ALBUM" targetId={id} size="md" />
+        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-secondary/40 hover:bg-secondary transition-colors">
+          <LikeButton targetType="ALBUM" targetId={id} size="md" />
+        </div>
       </div>
 
       {/* Track list */}
-      <div className="px-3 lg:px-5 mt-4">
-        {/* Header row */}
-        <div className="flex items-center gap-3 px-3 pb-2 border-b border-border/50 text-[11px] uppercase tracking-widest text-muted-foreground/60 font-medium">
-          <span className="w-8 text-right">#</span>
-          <span className="flex-1">Title</span>
-          <span className="hidden md:block w-14 text-right">Plays</span>
-          <span className="w-10 text-right"><Clock className="h-3 w-3 ml-auto" /></span>
-          <span className="w-[72px]" />
-        </div>
+      <div className="px-3 lg:px-5 mt-2">
+        {tracks?.items.length ? <TrackTableHeader showPlays /> : null}
 
         {tracksLoading
           ? Array.from({ length: 8 }).map((_, i) => <TrackRowSkeleton key={i} />)

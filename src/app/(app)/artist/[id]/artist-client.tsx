@@ -1,6 +1,6 @@
 'use client';
 
-import { Play, BadgeCheck } from 'lucide-react';
+import { Play, BadgeCheck, Music2 } from 'lucide-react';
 import { useArtist } from '@/hooks/use-artists';
 import { useTracks } from '@/hooks/use-tracks';
 import { useArtistAlbums } from '@/hooks/use-albums';
@@ -13,7 +13,6 @@ import { SectionHeader } from '@/components/shared/section-header';
 import { DetailHeroSkeleton, CardSkeleton, TrackRowSkeleton } from '@/components/shared/skeleton';
 import { EmptyState } from '@/components/shared/empty-state';
 import { formatCount } from '@/lib/utils/index';
-import { Music2 } from 'lucide-react';
 
 export function ArtistClient({ id }: { id: string }) {
   const { data: artist, isLoading: artistLoading } = useArtist(id);
@@ -32,16 +31,32 @@ export function ArtistClient({ id }: { id: string }) {
 
   return (
     <div className="pb-12">
-      {/* Hero */}
-      <div className="relative h-64 overflow-hidden bg-gradient-to-b from-primary/15 via-secondary/55 to-background md:h-96">
-        {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+      {/* Hero — banner image (when available) fading into the canvas */}
+      <div className="relative h-72 overflow-hidden bg-gradient-to-b from-primary/20 via-secondary/60 to-background md:h-96">
+        {artist.bannerUrl && (
+          <>
+            <img
+              src={artist.bannerUrl}
+              alt=""
+              aria-hidden
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/10" />
+          </>
+        )}
+        {!artist.bannerUrl && (
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" aria-hidden />
+        )}
         <div className="absolute bottom-0 left-0 p-6 lg:p-8 flex items-end gap-6">
           {/* Avatar */}
-          <div className="h-28 w-28 md:h-36 md:w-36 rounded-full border-4 border-background bg-secondary flex items-center justify-center shrink-0 overflow-hidden shadow-2xl">
-            <span className="text-4xl font-bold text-muted-foreground/30">
-              {artist.stageName[0]}
-            </span>
+          <div className="h-28 w-28 md:h-40 md:w-40 rounded-full border-4 border-background bg-secondary flex items-center justify-center shrink-0 overflow-hidden shadow-2xl">
+            {artist.bannerUrl ? (
+              <img src={artist.bannerUrl} alt={artist.stageName} className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-4xl md:text-5xl font-black text-primary/60" aria-hidden>
+                {artist.stageName[0]}
+              </span>
+            )}
           </div>
           {/* Info */}
           <div className="min-w-0 pb-2">
@@ -49,33 +64,34 @@ export function ArtistClient({ id }: { id: string }) {
               {artist.isVerified && (
                 <BadgeCheck className="h-5 w-5 text-primary" aria-label="Verified artist" />
               )}
-              <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Artist</span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Artist</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight truncate">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight truncate drop-shadow-lg">
               {artist.stageName}
             </h1>
-            <p className="mt-1.5 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               {formatCount(artist.monthlyListeners)} monthly listeners
             </p>
           </div>
         </div>
       </div>
 
-      {/* Action bar */}
-      <div className="flex items-center gap-4 px-6 lg:px-8 py-5 border-b border-border">
+      {/* Action bar — green pill play + follow */}
+      <div className="flex items-center gap-4 px-6 lg:px-8 py-5">
         <button
           type="button"
           onClick={handlePlayAll}
           disabled={!tracks?.items.length}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground hover:scale-105 active:scale-95 transition-transform disabled:opacity-40"
+          className="flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-primary-foreground hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:hover:scale-100 shadow-lg shadow-black/30"
           aria-label="Play all tracks"
         >
           <Play className="h-5 w-5 fill-current translate-x-px" />
+          <span className="hidden sm:block text-sm font-bold">Play</span>
         </button>
         <FollowArtistButton artistId={id} isSelf={isSelf} />
       </div>
 
-      <div className="px-6 lg:px-8 space-y-10 mt-6">
+      <div className="px-6 lg:px-8 space-y-10 mt-4">
         {/* Popular Tracks */}
         <section aria-label="Popular tracks">
           <SectionHeader title="Popular" />

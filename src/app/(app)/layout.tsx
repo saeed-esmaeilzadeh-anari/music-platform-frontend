@@ -3,6 +3,7 @@ import { ProtectedRoute } from '@/components/auth/protected-route';
 import { Sidebar }        from '@/components/layout/sidebar';
 import { TopBar }         from '@/components/layout/topbar';
 import { MobileDrawer }   from '@/components/layout/mobile-drawer';
+import { BottomNav }      from '@/components/layout/bottom-nav';
 import { PlayerBar }      from '@/components/player/player-bar';
 import { PlayerShell }    from '@/components/player/player-shell';
 
@@ -22,6 +23,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           │          │  (scrolls alone)  │  (when open)     │
           │          ├───────────────────┴──────────────────┤
           │          │  PlayerBar                           │
+          │          ├──────────────────────────────────────┤
+          │          │  BottomNav (mobile only)             │
           └──────────┴──────────────────────────────────────┘
         MiniPlayer and KeyboardShortcutsHint float above everything (fixed).
       */}
@@ -52,6 +55,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <PlayerBar />
+          <BottomNav />
         </div>
       </div>
     </ProtectedRoute>

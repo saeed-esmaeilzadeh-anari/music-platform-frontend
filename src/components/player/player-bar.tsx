@@ -15,6 +15,7 @@ import {
   VolumeX,
   ListMusic,
   Heart,
+  Maximize2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatLocalizedDuration } from '@/lib/i18n/format';
@@ -24,8 +25,21 @@ import {
   usePlayerVolume,
   usePlayerTransport,
 } from "@/hooks/use-player";
+import { useIsFavoriteTrack } from "@/hooks/use-favorites";
 import { useUIStore } from "@/stores/ui.store";
 import { useLocale } from '@/providers/locale-provider';
+
+// ─── Now-playing equalizer (pure CSS, honours data-motion="reduced") ─────────
+
+export function EqualizerBars({ className }: { className?: string }) {
+  return (
+    <span className={cn("flex h-3.5 items-end gap-[2px]", className)} aria-hidden>
+      <span className="equalizer-bar w-[3px] h-full rounded-full bg-primary" />
+      <span className="equalizer-bar w-[3px] h-full rounded-full bg-primary" />
+      <span className="equalizer-bar w-[3px] h-full rounded-full bg-primary" />
+    </span>
+  );
+}
 
 // ─── Seek bar ─────────────────────────────────────────────────────────────────
 
@@ -69,7 +83,7 @@ function SeekBar() {
         className="group relative h-1 flex-1 cursor-pointer rounded-full bg-secondary"
       >
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-75"
+          className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-muted-foreground group-hover:bg-primary transition-colors"
           style={{ width: `${pct}%` }}
         />
         <div
@@ -104,7 +118,7 @@ function VolumeControl({ className }: { className?: string }) {
         <VolumeIcon className="h-4 w-4" aria-hidden />
       </button>
       <div
-        className="group relative h-1 w-20 cursor-pointer rounded-full bg-secondary"
+        className="group relative h-1 w-24 cursor-pointer rounded-full bg-secondary"
         role="slider"
         aria-label={t("common.volume")}
         aria-valuemin={0}
@@ -139,13 +153,9 @@ function VolumeControl({ className }: { className?: string }) {
 
 function NowPlayingInfo() {
   const { t } = useLocale();
-  // const { currentTrack, isLoading } = usePlayerStore(s => ({
-  //   currentTrack: s.currentTrack,
-  //   isLoading:    s.isLoading,
-  // }));
-
   const currentTrack = usePlayerStore((s) => s.currentTrack);
   const isLoading = usePlayerStore((s) => s.isLoading);
+  const { isFavorited, toggle } = useIsFavoriteTrack(currentTrack?.id ?? "");
 
   if (!currentTrack) {
     return (
@@ -159,7 +169,7 @@ function NowPlayingInfo() {
     <div className="flex items-center gap-3 min-w-0">
       {/* Cover */}
       <Link href={`/track/${currentTrack.id}`} className="relative shrink-0">
-        <div className="h-10 w-10 overflow-hidden rounded bg-secondary border border-border">
+        <div className="h-14 w-14 overflow-hidden rounded-lg bg-secondary border border-border/60 shadow-lg">
           {currentTrack.coverUrl ? (
             <img
               src={currentTrack.coverUrl}
@@ -167,12 +177,12 @@ function NowPlayingInfo() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <ListMusic className="h-4 w-4 m-auto mt-3 text-muted-foreground/30" />
+            <ListMusic className="h-5 w-5 m-auto mt-5 text-muted-foreground/30" />
           )}
         </div>
         {isLoading && (
-          <div className="absolute inset-0 rounded bg-black/50 flex items-center justify-center">
-            <div className="h-3 w-3 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+          <div className="absolute inset-0 rounded-lg bg-black/50 flex items-center justify-center">
+            <div className="h-4 w-4 rounded-full border-2 border-primary border-t-transparent animate-spin" />
           </div>
         )}
       </Link>
@@ -186,18 +196,23 @@ function NowPlayingInfo() {
         </Link>
         <Link
           href={`/artist/${currentTrack.artist.id}`}
-          className="block truncate text-xs text-muted-foreground hover:text-foreground hover:underline"
+          className="block truncate text-xs text-muted-foreground hover:text-foreground hover:underline mt-0.5"
         >
           {currentTrack.artist.stageName}
         </Link>
       </div>
-      {/* Like */}
+      {/* Like — wired to the real favorites API */}
       <button
         type="button"
+        onClick={() => toggle()}
         aria-label={t("common.likeTrack")}
-        className="ml-1 shrink-0 text-muted-foreground hover:text-primary transition-colors"
+        aria-pressed={isFavorited}
+        className={cn(
+          "ml-1 shrink-0 transition-colors",
+          isFavorited ? "text-primary" : "text-muted-foreground hover:text-foreground",
+        )}
       >
-        <Heart className="h-3.5 w-3.5" aria-hidden />
+        <Heart className={cn("h-4 w-4", isFavorited && "fill-current")} aria-hidden />
       </button>
     </div>
   );
@@ -207,15 +222,6 @@ function NowPlayingInfo() {
 
 function TransportControls() {
   const { t } = useLocale();
-  //   const { currentTrack, isPlaying, repeatMode, isShuffled } = usePlayerStore(
-  //     (s) => ({
-  //       currentTrack: s.currentTrack,
-  //       isPlaying: s.isPlaying,
-  //       repeatMode: s.repeatMode,
-  //       isShuffled: s.isShuffled,
-  //     })
-  //   );
-
   const currentTrack = usePlayerStore((s) => s.currentTrack);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const repeatMode = usePlayerStore((s) => s.repeatMode);
@@ -225,7 +231,7 @@ function TransportControls() {
     usePlayerTransport();
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3.5">
       {/* Shuffle */}
       <button
         type="button"
@@ -239,7 +245,7 @@ function TransportControls() {
       >
         <Shuffle className="h-4 w-4" />
         {isShuffled && (
-          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-0.5 rounded-full bg-primary" />
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-1 rounded-full bg-primary" />
         )}
       </button>
       {/* Previous */}
@@ -250,7 +256,7 @@ function TransportControls() {
         disabled={!currentTrack}
         className="text-muted-foreground hover:text-foreground transition-colors disabled:opacity-30"
       >
-        <SkipBack className="h-5 w-5" />
+        <SkipBack className="h-5 w-5 fill-current" />
       </button>
       {/* Play / Pause */}
       <button
@@ -258,7 +264,7 @@ function TransportControls() {
         onClick={togglePlay}
         aria-label={isPlaying ? "Pause" : "Play"}
         disabled={!currentTrack}
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background hover:scale-105 active:scale-95 transition-transform disabled:opacity-30 disabled:hover:scale-100"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background shadow-md hover:scale-105 active:scale-95 transition-transform disabled:opacity-30 disabled:hover:scale-100"
       >
         {isPlaying ? (
           <Pause className="h-4 w-4 fill-current" />
@@ -274,7 +280,7 @@ function TransportControls() {
         disabled={!currentTrack}
         className="text-muted-foreground hover:text-foreground transition-colors disabled:opacity-30"
       >
-        <SkipForward className="h-5 w-5" />
+        <SkipForward className="h-5 w-5 fill-current" />
       </button>
       {/* Repeat */}
       <button
@@ -292,7 +298,7 @@ function TransportControls() {
           <Repeat className="h-4 w-4" />
         )}
         {repeatMode !== "none" && (
-          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-0.5 rounded-full bg-primary" />
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-1 rounded-full bg-primary" />
         )}
       </button>
     </div>
@@ -323,17 +329,11 @@ function MobileSeekStrip() {
 // ─── Mobile strip ─────────────────────────────────────────────────────────────
 
 function MobilePlayerStrip() {
-  // const { currentTrack, isPlaying, isLoading } = usePlayerStore((s) => ({
-  //   currentTrack: s.currentTrack,
-  //   isPlaying: s.isPlaying,
-  //   isLoading: s.isLoading,
-  // }));
-
   const currentTrack = usePlayerStore((s) => s.currentTrack);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const isLoading = usePlayerStore((s) => s.isLoading);
-
   const { togglePlay, playNext } = usePlayerTransport();
+  const openFullscreen = useUIStore((s) => s.openFullscreen);
 
   if (!currentTrack) return null;
 
@@ -341,28 +341,34 @@ function MobilePlayerStrip() {
     <div className="md:hidden">
       <MobileSeekStrip />
       <div className="flex items-center gap-3 px-4 py-2.5">
-        {/* Cover */}
-        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded bg-secondary border border-border">
-          {currentTrack.coverUrl && (
-            <img
-              src={currentTrack.coverUrl}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          )}
-          {isLoading && (
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-              <div className="h-3 w-3 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-            </div>
-          )}
-        </div>
-        {/* Info */}
-        <div className="flex-1 min-w-0">
-          <p className="truncate text-sm font-medium">{currentTrack.title}</p>
-          <p className="truncate text-xs text-muted-foreground">
-            {currentTrack.artist.stageName}
-          </p>
-        </div>
+        {/* Cover + info — tapping opens the immersive player */}
+        <button
+          type="button"
+          onClick={openFullscreen}
+          aria-label="Open full-screen player"
+          className="flex flex-1 min-w-0 items-center gap-3 text-start"
+        >
+          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-secondary border border-border/60">
+            {currentTrack.coverUrl && (
+              <img
+                src={currentTrack.coverUrl}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            )}
+            {isLoading && (
+              <span className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                <span className="h-3 w-3 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+              </span>
+            )}
+          </span>
+          <span className="flex-1 min-w-0">
+            <span className="block truncate text-sm font-medium">{currentTrack.title}</span>
+            <span className="block truncate text-xs text-muted-foreground">
+              {currentTrack.artist.stageName}
+            </span>
+          </span>
+        </button>
         {/* Controls */}
         <button
           type="button"
@@ -382,7 +388,7 @@ function MobilePlayerStrip() {
           aria-label="Next"
           className="h-9 w-9 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
         >
-          <SkipForward className="h-5 w-5" />
+          <SkipForward className="h-5 w-5 fill-current" />
         </button>
       </div>
     </div>
@@ -392,11 +398,11 @@ function MobilePlayerStrip() {
 // ─── PlayerBar ────────────────────────────────────────────────────────────────
 
 export function PlayerBar() {
-  const { toggleQueuePanel } = useUIStore(); // usePlayerStore(s => s.toggleQueuePanel ?? (() => {}));
+  const { toggleQueuePanel, queuePanelOpen, openFullscreen } = useUIStore();
 
   return (
     <footer
-      className="relative z-30 shrink-0 border-t border-border/80 shadow-[0_-12px_40px_hsl(var(--background)/0.22)] backdrop-blur-xl"
+      className="relative z-30 shrink-0 border-t border-border/70 shadow-[0_-12px_40px_hsl(var(--background)/0.45)] backdrop-blur-xl"
       style={{ backgroundColor: "hsl(var(--player-bg, var(--background)))" }}
       aria-label="Music player"
     >
@@ -423,17 +429,32 @@ export function PlayerBar() {
           <SeekBar />
         </div>
 
-        {/* Right — volume + queue */}
+        {/* Right — queue, fullscreen, volume */}
         <div className="flex items-center justify-end gap-3">
-          <VolumeControl />
           <button
             type="button"
             onClick={toggleQueuePanel}
             aria-label="Toggle queue"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            aria-pressed={queuePanelOpen}
+            className={cn(
+              "relative text-muted-foreground hover:text-foreground transition-colors",
+              queuePanelOpen && "text-primary",
+            )}
           >
             <ListMusic className="h-4 w-4" />
+            {queuePanelOpen && (
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-1 rounded-full bg-primary" />
+            )}
           </button>
+          <button
+            type="button"
+            onClick={openFullscreen}
+            aria-label="Open full-screen player"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <Maximize2 className="h-4 w-4" aria-hidden />
+          </button>
+          <VolumeControl />
         </div>
       </div>
     </footer>

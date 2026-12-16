@@ -30,7 +30,7 @@ function InlineTitle({ playlistId, title, isOwner }: { playlistId: string; title
   };
 
   if (!isOwner) {
-    return <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight break-words">{title}</h1>;
+    return <h1 className="text-3xl md:text-4xl lg:text-6xl font-black tracking-tight leading-[1.05] break-words">{title}</h1>;
   }
 
   return editing ? (
@@ -40,13 +40,13 @@ function InlineTitle({ playlistId, title, isOwner }: { playlistId: string; title
       maxLength={150} aria-label="Playlist title"
       className={cn(
         'w-full bg-transparent border-b-2 border-primary outline-none',
-        'text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-foreground',
+        'text-3xl md:text-4xl lg:text-6xl font-black tracking-tight leading-[1.05] text-foreground break-words',
         update.isPending && 'opacity-60',
       )} />
   ) : (
     <button type="button" onClick={() => setEditing(true)} aria-label="Edit playlist title"
       className="group/title flex items-start gap-2 text-left w-full focus-visible:outline-none">
-      <span className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-foreground break-words">
+      <span className="text-3xl md:text-4xl lg:text-6xl font-black tracking-tight leading-[1.05] text-foreground break-words">
         {title}
       </span>
       <Pencil className="mt-2 h-5 w-5 shrink-0 text-muted-foreground/40 opacity-0 group-hover/title:opacity-100 transition-opacity" aria-hidden />
@@ -68,7 +68,7 @@ export function PlaylistHeader({ playlist, trackCount, totalDurationSec, isOwner
   const { icon: VisibilityIcon, label: visibilityLabel } = VISIBILITY_CONFIG[playlist.visibility];
 
   return (
-    <div className="bg-gradient-to-b from-primary/20 via-secondary/60 to-background px-6 lg:px-8 pt-8 pb-6">
+    <div className="hero-wash px-6 lg:px-10 pt-8 pb-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 max-w-5xl">
 
         {/* Cover */}
@@ -76,7 +76,7 @@ export function PlaylistHeader({ playlist, trackCount, totalDurationSec, isOwner
           playlistId={playlist.id}
           currentCoverUrl={playlist.coverUrl}
           isOwner={isOwner}
-          className="h-44 w-44 shrink-0"
+          className="h-44 w-44 sm:h-52 sm:w-52 lg:h-56 lg:w-56 shrink-0"
         />
 
         {/* Metadata */}

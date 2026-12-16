@@ -25,6 +25,18 @@ const TABS: { label: string; value: SearchEntityType }[] = [
   { label: 'Playlists',value: 'PLAYLIST' },
 ];
 
+/** Deterministic decorative gradients for genre tiles (Daily-Mix style). */
+const GENRE_GRADIENTS = [
+  'from-teal-300 to-emerald-500 text-emerald-950',
+  'from-rose-400 to-pink-600 text-rose-50',
+  'from-sky-400 to-indigo-500 text-indigo-50',
+  'from-amber-300 to-orange-500 text-amber-950',
+  'from-violet-400 to-purple-600 text-violet-50',
+  'from-lime-300 to-green-500 text-green-950',
+  'from-fuchsia-400 to-rose-500 text-rose-50',
+  'from-cyan-300 to-blue-500 text-blue-950',
+] as const;
+
 function useDebounce<T>(value: T, delay = 350): T {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
@@ -104,7 +116,7 @@ export function SearchClient() {
           placeholder="Search artists, albums, tracks, playlists…"
           aria-label="Search"
           autoFocus
-          className="w-full rounded-full bg-secondary border border-border pl-12 pr-12 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-primary/50 focus:ring-2 focus:ring-ring/20 transition-all"
+          className="w-full rounded-2xl bg-secondary border border-border pl-12 pr-12 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none hover:bg-secondary/80 focus:border-primary/50 focus:bg-secondary focus:ring-2 focus:ring-ring/25 transition-all"
         />
         {query && (
           <button type="button" onClick={clearQuery} aria-label="Clear"
@@ -119,11 +131,17 @@ export function SearchClient() {
         <div>
           <h2 className="text-xl font-bold mb-4">Browse by genre</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {genres?.map((genre) => (
+            {genres?.map((genre, i) => (
               <Link key={genre.id}
                 href={`${ROUTES.SEARCH}?q=${encodeURIComponent(genre.slug)}&type=TRACK`}
-                className="group relative flex aspect-[4/3] cursor-pointer items-end overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-primary/30 via-secondary to-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-background/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <span className="relative z-10 text-sm font-semibold tracking-wide text-foreground transition-transform duration-300 group-hover:translate-x-1">{genre.name}</span>
+                className={cn(
+                  'group relative flex aspect-[4/3] cursor-pointer items-end overflow-hidden rounded-xl bg-gradient-to-br p-4',
+                  'transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  GENRE_GRADIENTS[i % GENRE_GRADIENTS.length],
+                )}>
+                <span className="relative z-10 text-sm font-bold tracking-wide transition-transform duration-300 group-hover:translate-x-1">{genre.name}</span>
+                <span aria-hidden className="absolute -right-3 -bottom-5 h-20 w-20 rotate-12 rounded-lg bg-black/15 shadow-2xl transition-transform duration-300 group-hover:rotate-[18deg]" />
               </Link>
             ))}
           </div>
@@ -133,17 +151,18 @@ export function SearchClient() {
       {/* Results */}
       {debouncedQ.trim() && (
         <>
-          {/* Tabs */}
-          <div className="flex gap-1 mb-6 border-b border-border">
+          {/* Filter chips */}
+          <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Result filters">
             {TABS.map(tab => (
               <button key={tab.value} type="button"
-                aria-pressed={activeTab === tab.value}
+                role="tab"
+                aria-selected={activeTab === tab.value}
                 onClick={() => setActiveTab(tab.value)}
                 className={cn(
-                  'px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px',
+                  'rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200',
                   activeTab === tab.value
-                    ? 'border-primary text-foreground'
-                    : 'border-transparent text-muted-foreground hover:text-foreground',
+                    ? 'bg-foreground text-background hover:scale-105'
+                    : 'bg-secondary/80 text-foreground/80 hover:bg-secondary hover:text-foreground',
                 )}>
                 {tab.label}
               </button>
