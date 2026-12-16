@@ -13,8 +13,8 @@ interface PlaylistCardProps {
 
 export function PlaylistCard({ playlist }: PlaylistCardProps) {
   return (
-    <Link href={ROUTES.PLAYLIST(playlist.id)} className="group block space-y-3">
-      <div className="relative aspect-square overflow-hidden rounded-md bg-secondary">
+    <Link href={ROUTES.PLAYLIST(playlist.id)} className="group flex flex-col gap-3 rounded-xl border border-border/70 bg-card/45 p-3 transition-colors hover:border-primary/30 hover:bg-card">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-secondary">
         <CoverImage src={playlist.coverUrl} alt={playlist.title} type="playlist" size="xl" />
         {playlist.visibility === 'PRIVATE' && (
           <div className="absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full bg-black/60">

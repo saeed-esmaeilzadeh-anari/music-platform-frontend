@@ -161,24 +161,27 @@ export function TrackCard({ track, queue }: TrackCardProps) {
 
   return (
     <div
-      className="relative group/card"
+      className="group/card relative rounded-xl border border-border/70 bg-card/45 p-3 transition-colors hover:border-primary/30 hover:bg-card"
       onContextMenu={(e) => {
         e.preventDefault();
         setMenuOpen(true);
       }}
     >
-      <Link href={ROUTES.TRACK(track.id)} className="block space-y-3">
+      <div className="flex flex-col gap-3">
         <div className="relative aspect-square overflow-hidden rounded-md bg-secondary">
-          <CoverImage src={track.coverUrl} alt={track.title} type="track" size="xl" />
+          <Link href={ROUTES.TRACK(track.id)} aria-label={`View ${track.title}`} className="block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+            <CoverImage src={track.coverUrl} alt={track.title} type="track" size="xl" />
+          </Link>
           <button
             type="button"
-            onClick={(e) => { e.preventDefault(); handlePlay(); }}
+            onClick={handlePlay}
             aria-label={isActive ? 'Pause' : `Play ${track.title}`}
+            aria-pressed={isActive}
             className={cn(
               'absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-full',
               'bg-primary text-primary-foreground shadow-lg',
-              'translate-y-2 opacity-0 transition-all duration-200',
-              'group-hover/card:translate-y-0 group-hover/card:opacity-100',
+              'opacity-100 transition-all duration-200 md:translate-y-2 md:opacity-0',
+              'group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100',
               isCurrent && 'translate-y-0 opacity-100',
             )}
           >
@@ -187,15 +190,15 @@ export function TrackCard({ track, queue }: TrackCardProps) {
               : <Play className="h-4 w-4 fill-current translate-x-px" />}
           </button>
         </div>
-        <div className="px-1">
+        <Link href={ROUTES.TRACK(track.id)} className="flex flex-col gap-1 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <p className={cn('truncate text-sm font-medium', isCurrent && 'text-primary')}>
             {track.title}
           </p>
-          <p className="truncate text-xs text-muted-foreground mt-0.5">
+          <p className="truncate text-xs text-muted-foreground">
             {track.artist.stageName}
           </p>
-        </div>
-      </Link>
+        </Link>
+      </div>
 
       {/* Context actions trigger */}
       <div className="absolute top-2 left-2 z-10 opacity-0 transition-opacity group-hover/card:opacity-100">
