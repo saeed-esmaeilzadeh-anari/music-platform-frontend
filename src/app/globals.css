@@ -90,26 +90,26 @@
 }
 
 .dark {
-  /* Background scale — deep navy-black */
-  --background: 224 20% 5%; /* #0A0B12 */
-  --card: 224 18% 8%; /* #111320 */
+  /* Deep ink with soft blue-steel surfaces and a sea-glass signature */
+  --background: 224 20% 5%;
+  --card: 224 18% 8%;
   --popover: 224 18% 8%;
 
-  --foreground: 220 14% 96%; /* #F4F5F9 */
+  --foreground: 220 14% 96%;
   --card-foreground: 220 14% 96%;
   --popover-foreground: 220 14% 96%;
 
-  --secondary: 224 15% 13%; /* #1A1D2E */
+  --secondary: 224 15% 13%;
   --secondary-foreground: 220 14% 70%;
 
   --muted: 224 15% 13%;
-  --muted-foreground: 220 8% 48%; /* #72758A */
+  --muted-foreground: 220 8% 48%;
 
-  --destructive: 0 72% 51%;
+  --destructive: 0 68% 52%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 224 15% 14%; /* #1E2133 */
-  --input: 224 15% 12%; /* #171929 */
+  --border: 224 15% 14%;
+  --input: 224 15% 12%;
 
   /* Music-specific tokens (dark) */
   --player-bg: 224 25% 6%;
@@ -117,13 +117,13 @@
   --track-hover: 224 15% 11%;
   --waveform-inactive: 224 15% 22%;
 
-  /* Default accent (emerald, dark-tuned) */
-  --primary: 160 84% 42%;
-  --primary-foreground: 0 0% 100%;
-  --accent: 160 84% 48%;
-  --accent-foreground: 0 0% 100%;
-  --ring: 160 84% 42%;
-  --waveform-active: 160 84% 48%;
+  /* Default accent: sea-glass */
+  --primary: 164 55% 53%;
+  --primary-foreground: 224 25% 8%;
+  --accent: 164 55% 53%;
+  --accent-foreground: 224 25% 8%;
+  --ring: 164 55% 53%;
+  --waveform-active: 164 55% 53%;
 }
 
 /* ─── Accent overrides (light) ──────────────────────────────────────────────── */
@@ -204,7 +204,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Focus visible — violet outline, never hidden */
+  /* Focus visible — high-contrast ring, never hidden */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-1 ring-offset-background;
   }

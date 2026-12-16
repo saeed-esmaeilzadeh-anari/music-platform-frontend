@@ -33,7 +33,7 @@ export function ArtistClient({ id }: { id: string }) {
   return (
     <div className="pb-12">
       {/* Hero */}
-      <div className="relative h-64 md:h-80 bg-gradient-to-b from-primary/20 via-secondary/60 to-background overflow-hidden">
+      <div className="relative h-64 overflow-hidden bg-gradient-to-b from-primary/15 via-secondary/55 to-background md:h-96">
         {/* Overlay gradient */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6 lg:p-8 flex items-end gap-6">

@@ -107,7 +107,7 @@ export function LibraryClient() {
   const playlists                   = data?.items ?? [];
 
   return (
-    <div className="px-4 py-8 lg:px-8">
+    <div className="mx-auto w-full max-w-[1480px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
