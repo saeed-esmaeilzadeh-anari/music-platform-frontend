@@ -12,8 +12,8 @@ interface ArtistCardProps {
 
 export function ArtistCard({ artist }: ArtistCardProps) {
   return (
-    <Link href={ROUTES.ARTIST(artist.id)} className="group flex flex-col gap-3 rounded-xl border border-border/70 bg-card/45 p-3 text-center transition-colors hover:border-primary/30 hover:bg-card">
-      <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full bg-secondary">
+    <Link href={ROUTES.ARTIST(artist.id)} className="group block space-y-3 text-center">
+      <div className="relative aspect-square overflow-hidden rounded-full bg-secondary mx-auto">
         <CoverImage src={null} alt={artist.stageName} type="artist" size="xl" />
         <div className="absolute inset-0 rounded-full ring-2 ring-transparent group-hover:ring-primary/40 transition-all duration-200" />
       </div>

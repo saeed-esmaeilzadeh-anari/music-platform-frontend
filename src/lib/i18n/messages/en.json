@@ -200,28 +200,6 @@
     "follow": "Follow",
     "following": "Following"
   },
-  "home": {
-    "title": "Your music, in focus.",
-    "subtitle": "Find your next favorite, or settle into the sounds you already love.",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening",
-    "featuredEyebrow": "A place to begin",
-    "featuredTitle": "A sound worth staying for.",
-    "playTrack": "Play this track",
-    "pauseTrack": "Pause this track",
-    "playingNow": "Playing now",
-    "trackDetails": "Track details",
-    "welcomeEyebrow": "Your listening space",
-    "welcomeTitle": "A world of music, one play away.",
-    "welcomeDescription": "Explore the catalog and find something that feels like yours.",
-    "exploreMusic": "Explore music",
-    "featuredLabel": "A track to start with",
-    "trendingLabel": "Trending tracks",
-    "newReleasesLabel": "New albums",
-    "popularArtistsLabel": "Popular artists",
-    "yourPlaylistsLabel": "Your playlists"
-  },
   "recommendations": {
     "recentlyPlayed": "Recently played",
     "newReleases": "New releases",

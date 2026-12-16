@@ -38,9 +38,6 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  --color-sidebar-bg: hsl(var(--sidebar-bg));
-  --color-player-bg: hsl(var(--player-bg));
-  --color-track-hover: hsl(var(--track-hover));
 }
 
 /* ─── CSS custom properties — design tokens used by @theme above ─────────────
@@ -54,26 +51,26 @@
    ─────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Light palette — cool mineral neutrals with a quiet sea-glass accent */
-  --background: 210 18% 98%;
-  --card: 210 16% 100%;
-  --popover: 210 16% 100%;
+  /* Light palette — warm neutrals */
+  --background: 0 0% 99%;
+  --card: 220 14% 98%;
+  --popover: 0 0% 100%;
 
-  --foreground: 216 18% 12%;
-  --card-foreground: 216 18% 12%;
-  --popover-foreground: 216 18% 12%;
+  --foreground: 226 22% 12%;
+  --card-foreground: 226 22% 12%;
+  --popover-foreground: 226 22% 12%;
 
-  --secondary: 210 14% 93%;
-  --secondary-foreground: 216 12% 28%;
+  --secondary: 220 14% 94%;
+  --secondary-foreground: 226 16% 30%;
 
-  --muted: 210 14% 93%;
-  --muted-foreground: 216 8% 42%;
+  --muted: 220 14% 94%;
+  --muted-foreground: 224 10% 42%;
 
   --destructive: 0 72% 48%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 210 12% 86%;
-  --input: 210 12% 89%;
+  --border: 220 13% 88%;
+  --input: 220 13% 90%;
 
   --radius: 0.5rem;
 
@@ -83,50 +80,50 @@
   --track-hover: 220 14% 94%;
   --waveform-inactive: 220 13% 84%;
 
-  /* Default accent (sea-glass green, light-tuned) */
-  --primary: 160 52% 32%;
+  /* Default accent (emerald, light-tuned) */
+  --primary: 160 84% 30%;
   --primary-foreground: 0 0% 100%;
-  --accent: 158 48% 38%;
+  --accent: 160 84% 36%;
   --accent-foreground: 0 0% 100%;
-  --ring: 160 52% 32%;
-  --waveform-active: 158 48% 38%;
+  --ring: 160 84% 30%;
+  --waveform-active: 160 84% 36%;
 }
 
 .dark {
-  /* Background scale — graphite with soft mineral contrast */
-  --background: 216 16% 7%;
-  --card: 216 14% 10%;
-  --popover: 216 14% 10%;
+  /* Background scale — deep navy-black */
+  --background: 224 20% 5%; /* #0A0B12 */
+  --card: 224 18% 8%; /* #111320 */
+  --popover: 224 18% 8%;
 
-  --foreground: 210 16% 94%;
-  --card-foreground: 210 16% 94%;
-  --popover-foreground: 210 16% 94%;
+  --foreground: 220 14% 96%; /* #F4F5F9 */
+  --card-foreground: 220 14% 96%;
+  --popover-foreground: 220 14% 96%;
 
-  --secondary: 216 12% 15%;
-  --secondary-foreground: 210 10% 72%;
+  --secondary: 224 15% 13%; /* #1A1D2E */
+  --secondary-foreground: 220 14% 70%;
 
-  --muted: 216 12% 15%;
-  --muted-foreground: 214 8% 60%;
+  --muted: 224 15% 13%;
+  --muted-foreground: 220 8% 48%; /* #72758A */
 
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 216 10% 19%;
-  --input: 216 10% 17%;
+  --border: 224 15% 14%; /* #1E2133 */
+  --input: 224 15% 12%; /* #171929 */
 
   /* Music-specific tokens (dark) */
-  --player-bg: 216 17% 8%;
-  --sidebar-bg: 216 17% 8%;
-  --track-hover: 216 12% 14%;
-  --waveform-inactive: 216 10% 28%;
+  --player-bg: 224 25% 6%;
+  --sidebar-bg: 224 20% 6%;
+  --track-hover: 224 15% 11%;
+  --waveform-inactive: 224 15% 22%;
 
-  /* Default accent (sea-glass green) */
-  --primary: 158 48% 52%;
-  --primary-foreground: 216 18% 8%;
-  --accent: 158 52% 58%;
-  --accent-foreground: 216 18% 8%;
-  --ring: 158 48% 52%;
-  --waveform-active: 158 52% 58%;
+  /* Default accent (emerald, dark-tuned) */
+  --primary: 160 84% 42%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 160 84% 48%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 160 84% 42%;
+  --waveform-active: 160 84% 48%;
 }
 
 /* ─── Accent overrides (light) ──────────────────────────────────────────────── */

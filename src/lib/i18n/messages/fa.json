@@ -200,28 +200,6 @@
     "follow": "دنبال‌کردن",
     "following": "دنبال می‌کنید"
   },
-  "home": {
-    "title": "موسیقی شما، با تمرکز.",
-    "subtitle": "آهنگ بعدی محبوبتان را پیدا کنید یا در صدایی که دوست دارید غرق شوید.",
-    "morning": "صبح بخیر",
-    "afternoon": "روز بخیر",
-    "evening": "عصر بخیر",
-    "featuredEyebrow": "برای شروع",
-    "featuredTitle": "صدایی که می‌ماند.",
-    "playTrack": "پخش این آهنگ",
-    "pauseTrack": "توقف این آهنگ",
-    "playingNow": "در حال پخش",
-    "trackDetails": "جزئیات آهنگ",
-    "welcomeEyebrow": "فضای شنیدن شما",
-    "welcomeTitle": "دنیایی از موسیقی، فقط با یک پخش.",
-    "welcomeDescription": "در فهرست موسیقی بگردید و صدای دلخواهتان را پیدا کنید.",
-    "exploreMusic": "کشف موسیقی",
-    "featuredLabel": "آهنگی برای شروع",
-    "trendingLabel": "آهنگ‌های پرطرفدار",
-    "newReleasesLabel": "آلبوم‌های تازه",
-    "popularArtistsLabel": "هنرمندان محبوب",
-    "yourPlaylistsLabel": "فهرست‌های پخش شما"
-  },
   "recommendations": {
     "recentlyPlayed": "شنیده‌های اخیر شما",
     "newReleases": "تازه‌ها",
