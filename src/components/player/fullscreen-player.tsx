@@ -1,17 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   ChevronDown, Play, Pause, SkipBack, SkipForward,
   Shuffle, Repeat, Repeat1, Volume2, VolumeX,
-  Heart, ListMusic, MoreHorizontal,
+  Heart, ListMusic,
 } from 'lucide-react';
 import { cn, formatDuration } from '@/lib/utils/index';
 import { usePlayerStore } from '@/stores/player.store';
 import { useUIStore } from '@/stores/ui.store';
 import { useAddFavorite } from '@/hooks/use-catalog';
+import { EqualizerBars } from './player-bar';
 import { ROUTES } from '@/lib/constants';
+import { useLocale } from '@/providers/locale-provider';
 
 interface FullscreenPlayerProps {
   onClose: () => void;
@@ -29,6 +31,16 @@ export function FullscreenPlayer({ onClose }: FullscreenPlayerProps) {
   } = usePlayerStore();
   const { toggleQueuePanel } = useUIStore();
   const addFav = useAddFavorite();
+  const { t } = useLocale();
+
+  // Close on Escape for keyboard users.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   if (!currentTrack) return null;
 
@@ -38,15 +50,27 @@ export function FullscreenPlayer({ onClose }: FullscreenPlayerProps) {
     <div
       className={cn(
         'fixed inset-0 z-50 flex flex-col',
-        'bg-gradient-to-b from-primary/20 via-background to-background',
+        'bg-background',
         'animate-fade-in',
       )}
       role="dialog"
       aria-label="Now playing"
       aria-modal="true"
     >
+      {/* Immersive backdrop — blurred cover wash behind the content */}
+      {currentTrack.coverUrl && (
+        <div aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img
+            src={currentTrack.coverUrl}
+            alt=""
+            className="h-full w-full object-cover scale-125 blur-3xl opacity-25 saturate-150"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+        </div>
+      )}
+
       {/* Header */}
-      <div className="flex items-center justify-between px-6 pt-safe-top pt-6 pb-4">
+      <div className="relative flex items-center justify-between px-6 pt-safe-top pt-6 pb-4">
         <button
           type="button"
           onClick={onClose}
@@ -58,14 +82,14 @@ export function FullscreenPlayer({ onClose }: FullscreenPlayerProps) {
 
         <div className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Now playing
+            {t('common.nowPlaying')}
           </p>
         </div>
 
         <button
           type="button"
           onClick={toggleQueuePanel}
-          aria-label="Open queue"
+          aria-label={t('common.queue')}
           className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary/50 text-foreground hover:bg-secondary transition-colors"
         >
           <ListMusic className="h-4 w-4" aria-hidden />
@@ -73,9 +97,9 @@ export function FullscreenPlayer({ onClose }: FullscreenPlayerProps) {
       </div>
 
       {/* Cover art */}
-      <div className="flex flex-1 flex-col items-center justify-center px-8 gap-8">
+      <div className="relative flex flex-1 flex-col items-center justify-center px-8 gap-8">
         <div className={cn(
-          'relative aspect-square w-full max-w-xs rounded-2xl overflow-hidden shadow-2xl',
+          'relative aspect-square w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden shadow-2xl',
           'ring-1 ring-white/10',
           isPlaying && 'shadow-primary/20',
         )}>
@@ -101,23 +125,26 @@ export function FullscreenPlayer({ onClose }: FullscreenPlayerProps) {
         </div>
 
         {/* Track info + like */}
-        <div className="w-full max-w-xs">
+        <div className="w-full max-w-xs sm:max-w-sm">
           <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <Link
-                href={ROUTES.TRACK(currentTrack.id)}
-                onClick={onClose}
-                className="block text-xl font-bold text-foreground truncate hover:underline"
-              >
-                {currentTrack.title}
-              </Link>
-              <Link
-                href={ROUTES.ARTIST(currentTrack.artist.id)}
-                onClick={onClose}
-                className="block text-sm text-muted-foreground hover:text-foreground hover:underline truncate mt-0.5"
-              >
-                {currentTrack.artist.stageName}
-              </Link>
+            <div className="min-w-0 flex items-center gap-3">
+              {isPlaying && <EqualizerBars className="shrink-0 mt-2" />}
+              <div className="min-w-0">
+                <Link
+                  href={ROUTES.TRACK(currentTrack.id)}
+                  onClick={onClose}
+                  className="block text-xl font-bold text-foreground truncate hover:underline"
+                >
+                  {currentTrack.title}
+                </Link>
+                <Link
+                  href={ROUTES.ARTIST(currentTrack.artist.id)}
+                  onClick={onClose}
+                  className="block text-sm text-muted-foreground hover:text-foreground hover:underline truncate mt-0.5"
+                >
+                  {currentTrack.artist.stageName}
+                </Link>
+              </div>
             </div>
             <button
               type="button"

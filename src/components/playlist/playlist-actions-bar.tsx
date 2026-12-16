@@ -31,20 +31,23 @@ export function PlaylistActionsBar({
   };
 
   return (
-    <div className="flex items-center gap-3 flex-wrap px-6 lg:px-8 py-5 border-b border-border">
+    <div className="flex items-center gap-3 flex-wrap px-6 lg:px-10 py-5">
 
-      {/* Play / Pause */}
+      {/* Play / Pause — green pill */}
       <button type="button" onClick={onPlayPause} disabled={!tracks.length}
         aria-label={isPlaylistPlaying ? 'Pause' : 'Play playlist'}
         className={cn(
-          'flex h-12 w-12 items-center justify-center rounded-full shrink-0',
-          'bg-primary text-primary-foreground shadow-md',
+          'flex h-12 items-center gap-2 rounded-full px-6 shrink-0',
+          'bg-primary text-primary-foreground shadow-lg shadow-black/30',
           'hover:scale-105 active:scale-95 transition-transform duration-100',
           'disabled:opacity-40 disabled:hover:scale-100 disabled:cursor-not-allowed',
         )}>
         {isPlaylistPlaying
           ? <Pause className="h-5 w-5 fill-current" aria-hidden />
           : <Play  className="h-5 w-5 fill-current translate-x-px" aria-hidden />}
+        <span className="hidden sm:block text-sm font-bold">
+          {isPlaylistPlaying ? 'Pause' : 'Play'}
+        </span>
       </button>
 
       {/* Share */}

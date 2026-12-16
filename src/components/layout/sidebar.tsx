@@ -12,6 +12,7 @@ import { useUIStore } from '@/stores/ui.store';
 import { useAuthStore } from '@/stores/auth.store';
 import { useMyPlaylists } from '@/hooks/use-playlists';
 import { SidebarWordmark } from './sidebar-wordmark';
+import { CoverImage } from '@/components/shared/cover-image';
 import { useLocale } from '@/providers/locale-provider';
 import type { MessageKey } from '@/lib/i18n/messages';
 
@@ -24,9 +25,9 @@ const PRIMARY_NAV: NavItem[] = [
 ];
 
 const PERSONAL_NAV: NavItem[] = [
-  { labelKey: 'navigation.favourites', href: ROUTES.LIBRARY, icon: Heart },
-  { labelKey: 'navigation.history',    href: ROUTES.HISTORY, icon: History },
-  { labelKey: 'navigation.upload',     href: ROUTES.UPLOAD,  icon: Upload, roles: ['ARTIST', 'ADMIN'] },
+  { labelKey: 'navigation.favourites', href: ROUTES.FAVORITES, icon: Heart },
+  { labelKey: 'navigation.history',    href: ROUTES.HISTORY,   icon: History },
+  { labelKey: 'navigation.upload',     href: ROUTES.UPLOAD,    icon: Upload, roles: ['ARTIST', 'ADMIN'] },
 ];
 
 const ADMIN_NAV: NavItem[] = [
@@ -40,15 +41,22 @@ function NavLink({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
   const Icon = item.icon;
   return (
     <Link href={item.href} title={collapsed ? t(item.labelKey) : undefined}
+      aria-current={isActive ? 'page' : undefined}
       className={cn(
-        'group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 select-none',
-        isActive ? 'bg-primary/10 text-foreground ring-1 ring-inset ring-primary/20' : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
+        'group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 select-none',
+        isActive
+          ? 'bg-primary/10 text-foreground'
+          : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
         collapsed && 'justify-center px-2',
       )}>
+      {/* Active left-edge indicator (premium streaming style) */}
+      {isActive && (
+        <span aria-hidden
+          className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" />
+      )}
       <Icon className={cn('shrink-0 transition-colors', collapsed ? 'h-5 w-5' : 'h-4 w-4',
         isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground')} aria-hidden />
       {!collapsed && <span className="truncate">{t(item.labelKey)}</span>}
-      {isActive && !collapsed && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary shrink-0" aria-hidden />}
     </Link>
   );
 }
@@ -68,11 +76,11 @@ function PlaylistList({ collapsed }: { collapsed: boolean }) {
         const href = ROUTES.PLAYLIST(pl.id);
         const isActive = pathname === href;
         return (
-          <Link key={pl.id} href={href}
-            className={cn('flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors duration-150 truncate',
-              isActive ? 'text-foreground bg-secondary' : 'text-muted-foreground hover:text-foreground hover:bg-secondary')}>
-            <span className="h-7 w-7 shrink-0 rounded bg-secondary border border-border flex items-center justify-center" aria-hidden>
-              <Library className="h-3 w-3 text-muted-foreground/50" />
+          <Link key={pl.id} href={href} aria-current={isActive ? 'page' : undefined}
+            className={cn('flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 truncate',
+              isActive ? 'text-foreground bg-secondary' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/70')}>
+            <span className="h-7 w-7 shrink-0 overflow-hidden rounded border border-border/70" aria-hidden>
+              <CoverImage src={pl.coverUrl} alt="" type="playlist" size="xs" className="h-7 w-7 rounded-[5px]" />
             </span>
             <span className="truncate">{pl.title}</span>
           </Link>
@@ -90,13 +98,13 @@ export function Sidebar() {
 
   return (
     <aside className={cn('hidden lg:flex flex-col bg-sidebar-bg border-r border-border transition-[width] duration-200 ease-in-out shrink-0',
-      sidebarCollapsed ? 'w-[72px]' : 'w-[240px]')} aria-label={t("common.openNavigation")}>
+      sidebarCollapsed ? 'w-[76px]' : 'w-[248px]')} aria-label={t("common.openNavigation")}>
       {/* Wordmark + collapse */}
-      <div className={cn('flex h-16 items-center border-b border-border px-3',
+      <div className={cn('flex h-16 items-center border-b border-border/70 px-3',
         sidebarCollapsed ? 'justify-center' : 'justify-between')}>
         {!sidebarCollapsed && <SidebarWordmark />}
         <button onClick={toggleSidebar} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors shrink-0">
+          className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors shrink-0">
           {sidebarCollapsed ? <ChevronRight className="h-4 w-4" aria-hidden /> : <ChevronLeft className="h-4 w-4" aria-hidden />}
         </button>
       </div>

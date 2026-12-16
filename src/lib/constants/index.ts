@@ -21,6 +21,7 @@ export const ROUTES = {
   BROWSE: "/browse",
   SEARCH: "/search",
   LIBRARY: "/library",
+  FAVORITES: "/favorites",
   PROFILE: "/profile",
   SETTINGS: "/settings",
   HISTORY: "/history",

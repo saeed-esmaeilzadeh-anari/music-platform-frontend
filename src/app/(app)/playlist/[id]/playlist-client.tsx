@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ListMusic, Music2, Clock } from 'lucide-react';
+import { ListMusic, Music2 } from 'lucide-react';
 import { usePlaylist, useReorderPlaylistTrack, type PlaylistWithTracks } from '@/hooks/use-playlists';
 import { useAuthStore } from '@/stores/auth.store';
 import { usePlayerStore } from '@/stores/player.store';
@@ -11,6 +11,7 @@ import { PlaylistActionsBar }     from '@/components/playlist/playlist-actions-b
 import { PlaylistTrackRow }       from '@/components/playlist/playlist-track-row';
 import { PlaylistEditModal }      from '@/components/playlist/playlist-edit-modal';
 import { PlaylistAddTracksModal } from '@/components/playlist/playlist-add-tracks-modal';
+import { TrackTableHeader } from '@/components/track/track-card';
 import { cn } from '@/lib/utils';
 import type { TrackResponse } from '@/types';
 
@@ -18,7 +19,7 @@ import type { TrackResponse } from '@/types';
 
 function HeroSkeleton() {
   return (
-    <div className="bg-gradient-to-b from-primary/10 to-background px-6 lg:px-8 py-8">
+    <div className="hero-wash px-6 lg:px-8 py-8">
       <div className="flex gap-6">
         <div className="h-44 w-44 shrink-0 rounded-md bg-secondary animate-pulse" />
         <div className="flex-1 space-y-3 pt-6">
@@ -193,16 +194,7 @@ export function PlaylistClient({ id }: PlaylistClientProps) {
         {tracks.length > 0 ? (
           <>
             {/* Column header */}
-            <div className="flex items-center gap-3 px-3 pb-2 border-b border-border/50 text-[11px] font-medium uppercase tracking-widest text-muted-foreground/60 select-none">
-              <span className="w-8 text-right">#</span>
-              <span className="w-9" />
-              <span className="flex-1">Title</span>
-              <span className="hidden lg:block w-24 text-right">Added</span>
-              <span className="w-10 text-right">
-                <Clock className="h-3 w-3 ml-auto" aria-label="Duration" />
-              </span>
-              <span className="w-16" />
-            </div>
+            <TrackTableHeader showAdded addedLabel="Added" />
 
             <div className="mt-1 space-y-0.5">
               {playlistTracks.map((pt, i) => (

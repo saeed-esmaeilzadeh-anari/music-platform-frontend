@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MoreHorizontal, Trash2, ChevronUp, ChevronDown, Heart, ListPlus } from 'lucide-react';
+import { MoreHorizontal, Trash2, ChevronUp, ChevronDown, Heart, ListPlus, Play } from 'lucide-react';
 import { useRemoveTrackFromPlaylist, useReorderPlaylistTrack } from '@/hooks/use-playlists';
 import { useToast } from '@/providers/toast-provider';
 import { cn, formatDuration, formatRelativeTime } from '@/lib/utils';
@@ -48,9 +48,9 @@ export function PlaylistTrackRow({
 
   return (
     <div className={cn(
-      'group flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors select-none',
-      'hover:bg-secondary',
-      isCurrent && 'bg-primary/5',
+      'group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors select-none',
+      'hover:bg-track-hover',
+      isCurrent && 'bg-primary/[0.07]',
     )}>
       {/* Index / play */}
       <div className="flex h-8 w-8 shrink-0 items-center justify-center">
@@ -58,26 +58,26 @@ export function PlaylistTrackRow({
           <button type="button" onClick={onPlay} aria-label={isPlaying ? 'Pause' : 'Play'}
             className="text-primary">
             {isPlaying
-              ? <span className="flex items-end gap-px h-4" aria-hidden>
-                  {[1.0,1.6,1.2].map((h,i) => (
-                    <span key={i} className="w-[3px] rounded-full bg-primary animate-pulse" style={{ height: `${h*10}px`, animationDelay: `${i*0.15}s` }} />
+              ? <span className="flex items-end gap-[2px] h-4" aria-hidden>
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className="equalizer-bar w-[3px] h-full rounded-full bg-primary" style={{ animationDelay: `${i * 0.18}s` }} />
                   ))}
                 </span>
-              : <span className="text-primary text-xs translate-x-px">▶</span>}
+              : <Play className="h-4 w-4 fill-current translate-x-px" />}
           </button>
         ) : (
           <>
             <span className="text-sm tabular-nums text-muted-foreground group-hover:hidden">{index + 1}</span>
             <button type="button" onClick={onPlay} aria-label={`Play ${track.title}`}
-              className="hidden group-hover:flex text-foreground">
-              <span className="text-xs translate-x-px">▶</span>
+              className="hidden group-hover:flex text-foreground hover:text-primary transition-colors">
+              <Play className="h-4 w-4 fill-current translate-x-px" />
             </button>
           </>
         )}
       </div>
 
       {/* Cover */}
-      <div className="h-9 w-9 shrink-0 overflow-hidden rounded bg-secondary border border-border">
+      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md bg-secondary border border-border/60">
         {track.coverUrl
           ? <img src={track.coverUrl} alt="" className="h-full w-full object-cover" />
           : <div className="h-full w-full bg-secondary" />}

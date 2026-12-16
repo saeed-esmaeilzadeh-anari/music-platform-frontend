@@ -80,50 +80,51 @@
   --track-hover: 220 14% 94%;
   --waveform-inactive: 220 13% 84%;
 
-  /* Default accent (emerald, light-tuned) */
-  --primary: 160 84% 30%;
+  /* Default accent (signature green, light-tuned) */
+  --primary: 141 70% 32%;
   --primary-foreground: 0 0% 100%;
-  --accent: 160 84% 36%;
+  --accent: 141 72% 38%;
   --accent-foreground: 0 0% 100%;
-  --ring: 160 84% 30%;
-  --waveform-active: 160 84% 36%;
+  --ring: 141 70% 32%;
+  --waveform-active: 141 72% 38%;
 }
 
 .dark {
-  /* Deep ink with soft blue-steel surfaces and a sea-glass signature */
-  --background: 224 20% 5%;
-  --card: 224 18% 8%;
-  --popover: 224 18% 8%;
+  /* Premium graphite palette — layered dark surfaces (#090B0E family)
+     with the signature streaming green (#1ED760) as default accent. */
+  --background: 216 22% 5%;      /* #090B0E — main canvas            */
+  --card: 212 22% 13%;           /* #1B222A — elevated cards         */
+  --popover: 212 22% 10%;        /* elevated popovers                */
 
-  --foreground: 220 14% 96%;
-  --card-foreground: 220 14% 96%;
-  --popover-foreground: 220 14% 96%;
+  --foreground: 216 25% 98%;     /* #F7F9FC — primary text           */
+  --card-foreground: 216 25% 98%;
+  --popover-foreground: 216 25% 98%;
 
-  --secondary: 224 15% 13%;
-  --secondary-foreground: 220 14% 70%;
+  --secondary: 213 21% 10%;      /* #151A20 — secondary surfaces     */
+  --secondary-foreground: 213 14% 78%;
 
-  --muted: 224 15% 13%;
-  --muted-foreground: 220 8% 48%;
+  --muted: 213 20% 10%;
+  --muted-foreground: 213 12% 67%; /* #A1AAB5 — secondary text       */
 
   --destructive: 0 68% 52%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 224 15% 14%;
-  --input: 224 15% 12%;
+  --border: 213 18% 13%;
+  --input: 213 18% 11%;
 
   /* Music-specific tokens (dark) */
-  --player-bg: 224 25% 6%;
-  --sidebar-bg: 224 20% 6%;
-  --track-hover: 224 15% 11%;
-  --waveform-inactive: 224 15% 22%;
+  --player-bg: 216 24% 4%;       /* player bar — deepest surface     */
+  --sidebar-bg: 214 21% 6%;      /* #0D1014 — sidebar                */
+  --track-hover: 212 19% 12%;    /* #252D36-ish — hover rows         */
+  --waveform-inactive: 213 15% 22%;
 
-  /* Default accent: sea-glass */
-  --primary: 164 55% 53%;
-  --primary-foreground: 224 25% 8%;
-  --accent: 164 55% 53%;
-  --accent-foreground: 224 25% 8%;
-  --ring: 164 55% 53%;
-  --waveform-active: 164 55% 53%;
+  /* Default accent: signature green (#1ED760) */
+  --primary: 141 76% 48%;
+  --primary-foreground: 216 22% 6%;   /* near-black text on green    */
+  --accent: 141 76% 48%;
+  --accent-foreground: 216 22% 6%;
+  --ring: 141 76% 48%;
+  --waveform-active: 141 76% 48%;
 }
 
 /* ─── Accent overrides (light) ──────────────────────────────────────────────── */
@@ -202,6 +203,12 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accent-tinted text selection */
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
   }
 
   /* Focus visible — high-contrast ring, never hidden */
@@ -396,6 +403,39 @@
 @keyframes slide-in-left {
   from { transform: translateX(-100%); }
   to   { transform: translateX(0); }
+}
+
+/* ─── Now-playing equalizer indicator (track rows / fullscreen player) ────── */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50%      { transform: scaleY(1); }
+}
+
+.equalizer-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+.equalizer-bar:nth-child(2) { animation-delay: 0.25s; animation-duration: 0.7s; }
+.equalizer-bar:nth-child(3) { animation-delay: 0.1s;  animation-duration: 1.1s; }
+
+/* ─── Premium card surface — shared by album/playlist/track cards ─────────── */
+.card-surface {
+  background-color: hsl(var(--card) / 0.4);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+}
+.card-surface:hover {
+  background-color: hsl(var(--card) / 0.9);
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.55);
+}
+
+/* ─── Detail-hero gradient wash — album/artist/playlist headers ───────────── */
+.hero-wash {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--primary) / 0.16) 0%,
+    hsl(var(--secondary) / 0.5) 55%,
+    hsl(var(--background)) 100%
+  );
 }
 
 

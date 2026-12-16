@@ -47,7 +47,13 @@
     "roleModerator": "Moderator",
     "roleAdmin": "Admin",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "seeAll": "See all",
+    "nowPlaying": "Now playing",
+    "queue": "Queue",
+    "fullPlayer": "Open full-screen player",
+    "play": "Play",
+    "pause": "Pause"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -234,5 +240,11 @@
     "syncedHint": "These preferences are stored on your account and applied on every device.",
     "localHint": "Saved only in this browser.",
     "syncSaving": "Saving…"
+  },
+  "home": {
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening",
+    "quickPicks": "Jump back in"
   }
 }
