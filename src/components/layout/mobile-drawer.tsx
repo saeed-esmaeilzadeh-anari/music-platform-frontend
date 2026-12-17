@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, Home, Search, Library, Heart, History, Upload, LayoutDashboard } from 'lucide-react';
+import { X, Home, Search, Compass, Library, Heart, History, Upload, LayoutDashboard } from 'lucide-react';
 import { cn } from '@/lib/utils/index';
 import { ROUTES } from '@/lib/constants';
 import { useUIStore } from '@/stores/ui.store';
@@ -16,6 +16,7 @@ interface DrawerItem { labelKey: MessageKey; href: string; icon: React.ElementTy
 
 const NAV: DrawerItem[] = [
   { labelKey: 'navigation.home',       href: ROUTES.HOME,        icon: Home },
+  { labelKey: 'navigation.discover',    href: ROUTES.BROWSE,       icon: Compass },
   { labelKey: 'navigation.search',     href: ROUTES.SEARCH,      icon: Search },
   { labelKey: 'navigation.library',    href: ROUTES.LIBRARY,     icon: Library },
   { labelKey: 'navigation.favourites', href: ROUTES.FAVORITES,   icon: Heart },
