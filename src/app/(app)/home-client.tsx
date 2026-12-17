@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useAuthStore } from '@/stores/auth.store';
+import { usePlayerStore } from '@/stores/player.store';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { useTracks } from '@/hooks/use-tracks';
 import { useAlbums } from '@/hooks/use-albums';
 import { useArtists } from '@/hooks/use-artists';
@@ -103,6 +105,7 @@ function CardGrid({ children }: { children: React.ReactNode }) {
 
 export function HomeClient() {
   const { t } = useLocale();
+  const { play } = usePlayerStore();
   const { data: tracks,   isLoading: tracksLoading  } = useTracks({ limit: 6, status: 'PUBLISHED' });
   const { data: albums,   isLoading: albumsLoading  } = useAlbums({ limit: 6 });
   const { data: artists,  isLoading: artistsLoading } = useArtists({ limit: 6 });
@@ -111,6 +114,45 @@ export function HomeClient() {
   return (
     <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-10 px-4 py-8 sm:px-6 lg:gap-12 lg:px-10 lg:py-11">
       <Greeting />
+
+      {tracksLoading ? (
+        <div aria-hidden className="h-[300px] animate-pulse rounded-[28px] border border-border/60 bg-secondary/60 sm:h-[340px]" />
+      ) : tracks?.items?.[0] ? (
+        <section className="relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[#10161a] shadow-2xl shadow-black/20">
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_24%,rgba(30,215,96,0.22),transparent_38%),linear-gradient(115deg,#0d1216_0%,#11191c_58%,#17251e_100%)]" />
+          <div className="relative grid min-h-[300px] items-center gap-8 px-6 py-8 sm:min-h-[340px] sm:px-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(220px,0.8fr)] lg:px-12">
+            <div className="relative z-10 max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
+                {t('home.featuredEyebrow')}
+              </span>
+              <h2 className="mt-5 max-w-xl text-3xl font-black leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">{tracks.items[0].title}</h2>
+              <p className="mt-3 text-base font-semibold text-white/85 sm:text-lg">{tracks.items[0].artist.stageName}</p>
+              <p className="mt-3 max-w-lg text-sm leading-7 text-white/60">{t('home.featuredDescription')}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button type="button" onClick={() => play(tracks.items[0], tracks.items)} className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:scale-[1.03] active:scale-[0.98]">
+                  <Play className="h-4 w-4 fill-current" aria-hidden />
+                  {t('common.play')}
+                </button>
+                <Link href={ROUTES.BROWSE} className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white/85 transition-colors hover:border-white/30 hover:bg-white/10">
+                  {t('home.discoverMore')}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </div>
+            </div>
+            <div className="relative mx-auto hidden aspect-square w-full max-w-[260px] lg:block">
+              <div aria-hidden className="absolute -inset-8 rounded-full bg-primary/15 blur-3xl" />
+              <div className="relative h-full w-full rotate-[3deg] overflow-hidden rounded-2xl border border-white/15 bg-white/5 shadow-[0_32px_80px_rgba(0,0,0,0.5)]">
+                <CoverImage src={tracks.items[0].coverUrl} alt={tracks.items[0].title} type="track" size="xl" className="h-full w-full" />
+              </div>
+              <div className="absolute -bottom-4 -left-7 rounded-xl border border-white/10 bg-[#11191c]/90 px-4 py-3 shadow-xl backdrop-blur">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45">{t('common.nowPlaying')}</p>
+                <p className="mt-1 max-w-[180px] truncate text-xs font-semibold text-white">{tracks.items[0].artist.stageName}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Personalized sections from GET /recommendations (cold-start safe) */}
       <RecommendationSections limit={8} />
