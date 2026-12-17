@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, Library } from 'lucide-react';
+import { Home, Compass, Search, Library } from 'lucide-react';
 import { cn } from '@/lib/utils/index';
 import { ROUTES } from '@/lib/constants';
 import { useLocale } from '@/providers/locale-provider';
@@ -10,6 +10,7 @@ import type { MessageKey } from '@/lib/i18n/messages';
 
 const ITEMS: { labelKey: MessageKey; href: string; icon: React.ElementType }[] = [
   { labelKey: 'navigation.home',    href: ROUTES.HOME,    icon: Home },
+  { labelKey: 'navigation.discover', href: ROUTES.BROWSE,   icon: Compass },
   { labelKey: 'navigation.search',  href: ROUTES.SEARCH,  icon: Search },
   { labelKey: 'navigation.library', href: ROUTES.LIBRARY, icon: Library },
 ];
@@ -26,7 +27,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t('common.openNavigation')}
-      className="flex h-14 shrink-0 items-stretch justify-around border-t border-border/60 bg-sidebar-bg pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="grid h-14 shrink-0 grid-cols-4 items-stretch border-t border-border/60 bg-sidebar-bg pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {ITEMS.map(({ labelKey, href, icon: Icon }) => {
         const isActive = pathname === href || pathname.startsWith(href + '/');
@@ -36,7 +37,7 @@ export function BottomNav() {
             href={href}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'relative flex min-w-16 flex-col items-center justify-center gap-0.5 px-3 text-[10px] font-medium transition-colors',
+              'relative flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-medium transition-colors',
               isActive ? 'text-primary' : 'text-muted-foreground active:text-foreground',
             )}
           >
