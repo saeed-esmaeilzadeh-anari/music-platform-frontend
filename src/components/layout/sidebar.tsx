@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Home, Search, Library, Heart, History,
+  Home, Search, Compass, Library, Heart, History,
   Upload, LayoutDashboard, ChevronLeft, ChevronRight, Plus,
 } from 'lucide-react';
 import { cn } from '@/lib/utils/index';
@@ -20,6 +20,7 @@ interface NavItem { labelKey: MessageKey; href: string; icon: React.ElementType;
 
 const PRIMARY_NAV: NavItem[] = [
   { labelKey: 'navigation.home',    href: ROUTES.HOME,    icon: Home },
+  { labelKey: 'navigation.discover', href: ROUTES.BROWSE,   icon: Compass },
   { labelKey: 'navigation.search',  href: ROUTES.SEARCH,  icon: Search },
   { labelKey: 'navigation.library', href: ROUTES.LIBRARY, icon: Library },
 ];
