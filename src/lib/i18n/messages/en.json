@@ -17,7 +17,8 @@
     "dashboard": "Dashboard",
     "yourMusic": "Your music",
     "playlists": "Playlists",
-    "admin": "Admin"
+    "admin": "Admin",
+    "discover": "Discover"
   },
   "common": {
     "signIn": "Sign in",
@@ -245,6 +246,41 @@
     "goodMorning": "Good morning",
     "goodAfternoon": "Good afternoon",
     "goodEvening": "Good evening",
-    "quickPicks": "Jump back in"
+    "quickPicks": "Jump back in",
+    "featuredEyebrow": "A track to start with",
+    "featuredDescription": "Play a track from the catalog and let your next listening session begin here.",
+    "discoverMore": "Explore more music"
+  },
+  "discover": {
+    "eyebrow": "THE MUSIC CATALOG",
+    "title": "Find your next sound",
+    "subtitle": "Explore genres, artists, albums, and tracks that fit the way you feel.",
+    "searchCatalog": "Search the catalog",
+    "featuredTrack": "A track worth hearing",
+    "genres": "Explore by genre",
+    "tracks": "Tracks to discover",
+    "albums": "Albums",
+    "artists": "Artists",
+    "noGenres": "There are no genres to show right now.",
+    "noTracks": "No tracks are available to show yet."
+  },
+  "artistPage": {
+    "eyebrow": "ARTIST",
+    "monthlyListeners": "monthly listeners",
+    "playAll": "Play artist tracks",
+    "popular": "Popular tracks",
+    "discography": "Discography",
+    "about": "About",
+    "noTracks": "No tracks have been released yet.",
+    "noAlbums": "No albums have been released yet.",
+    "notFound": "Artist not found."
+  },
+  "albumPage": {
+    "eyebrow": "ALBUM",
+    "artist": "Artist",
+    "tracks": "tracks",
+    "playAlbum": "Play album",
+    "noTracks": "There are no tracks in this album yet.",
+    "notFound": "Album not found."
   }
 }
